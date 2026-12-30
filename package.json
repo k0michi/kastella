@@ -8,6 +8,7 @@
     "copy-assets": "ts-node -P tsconfig.main.json copy-assets.ts",
     "start": "yarn copy-assets && tsc --project tsconfig.main.json && vite build --config vite.preload.config.ts && concurrently \"electron-forge start\" \"vite --config vite.renderer.config.ts\"",
     "build": "yarn copy-assets && concurrently \"tsc --project tsconfig.main.json\" \"vite build --config vite.renderer.config.ts\" \"vite build --config vite.preload.config.ts\"",
+    "typecheck": "tsc --project tsconfig.main.json --noEmit && tsc --project tsconfig.json",
     "package": "yarn build && electron-forge package",
     "make": "yarn build && electron-forge make",
     "clean": "ts-node -P tsconfig.main.json clean.ts"

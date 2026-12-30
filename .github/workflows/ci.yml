@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # Provides the Yarn version pinned in package.json. Node.js 25+ no longer
+      # bundles it, and --force replaces the runner's preinstalled Yarn 1.
+      - name: Enable Corepack
+        run: |
+          npm install --global --force corepack
+          corepack enable
+      - run: yarn install --immutable
+      - run: yarn typecheck
+      # Also builds the main, preload and renderer bundles
+      - run: yarn package
+      # electron-forge can exit 0 without output (seen on Node.js 26)
+      - name: Verify package output
+        shell: bash
+        run: test -n "$(find out -name app -type d -path '*esources/app')"
