@@ -34,6 +34,7 @@ jobs:
           corepack enable
       - run: yarn install --immutable
       - run: yarn typecheck
+      - run: yarn test
       # Also builds the main, preload and renderer bundles
       - run: yarn package
       # electron-forge can exit 0 without output (seen on Node.js 26)

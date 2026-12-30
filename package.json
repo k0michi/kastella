@@ -9,6 +9,7 @@
     "start": "yarn copy-assets && tsc --project tsconfig.main.json && vite build --config vite.preload.config.ts && concurrently \"electron-forge start\" \"vite --config vite.renderer.config.ts\"",
     "build": "yarn copy-assets && concurrently \"tsc --project tsconfig.main.json\" \"vite build --config vite.renderer.config.ts\" \"vite build --config vite.preload.config.ts\"",
     "typecheck": "tsc --project tsconfig.main.json --noEmit && tsc --project tsconfig.json",
+    "test": "vitest run",
     "package": "yarn build && electron-forge package",
     "make": "yarn build && electron-forge make",
     "clean": "ts-node -P tsconfig.main.json clean.ts"
@@ -64,7 +65,8 @@
     "ts-node": "^10.9.1",
     "typescript": "^5.1.3",
     "vite": "^4.3.9",
-    "vite-plugin-target": "^0.1.1"
+    "vite-plugin-target": "^0.1.1",
+    "vitest": "^0.34.6"
   },
   "packageManager": "yarn@4.19.0",
   "dependenciesMeta": {
