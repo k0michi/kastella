@@ -1,4 +1,4 @@
-import { ipcRenderer, contextBridge } from 'electron';
+import { ipcRenderer, contextBridge, webUtils } from 'electron';
 import { ChannelType, Channel, Invoke } from '../common/ipc.js';
 
 function makeInvoke<K extends keyof ChannelType>(channel: K) {
@@ -28,6 +28,7 @@ export class Bridge {
   getInstanceID = makeInvoke(Channel.getInstanceID);
   getHostname = makeInvoke(Channel.getHostname);
   getUsername = makeInvoke(Channel.getUsername);
+  getPathForFile = (file: File) => webUtils.getPathForFile(file);
   onNativeThemeUpdate = (handler: () => void) => {
     ipcRenderer.on(Channel.nativeThemeUpdate, handler);
   };

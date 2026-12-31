@@ -14,7 +14,8 @@ import { ChannelType, Channel, Handler } from '../common/ipc.js';
 import { NodeMenu, TagMenu } from '../common/menu.js';
 
 // Paths
-const devURL = `http://localhost:5173/`;
+// Set by electron-vite in development
+const devURL = new URL(process.env.ELECTRON_RENDERER_URL ?? 'http://localhost:5173').href;
 const configFileName = 'config.json';
 const deviceIDFileName = 'device.json';
 const userDataPath = app.getPath('userData');
@@ -84,13 +85,13 @@ function createWindow() {
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(__dirname, '../../preload/preload.js')
+      preload: path.join(__dirname, '../preload/preload.js')
     },
-    icon: path.join(__dirname, '../../../assets/kastella_512.png')
+    icon: path.join(__dirname, '../../assets/kastella_512.png')
   });
 
   if (app.isPackaged) {
-    mainWindow.loadFile(path.join(__dirname, '../../renderer/index.html'))
+    mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'))
   } else {
     mainWindow.loadURL(devURL);
   }

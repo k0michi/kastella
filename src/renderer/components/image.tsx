@@ -26,6 +26,6 @@ export default function Image(props: ImageProps) {
   return <img draggable={false} src={url} className={props.className}></img>;
 }
 
-function uint8ArrayObjectURL(array: Uint8Array, mediaType: string) {
+function uint8ArrayObjectURL(array: Uint8Array<ArrayBuffer>, mediaType: string) {
   return URL.createObjectURL(new Blob([array.buffer], { type: mediaType }));
 }
