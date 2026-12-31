@@ -75,5 +75,8 @@
     "electron-winstaller": {
       "built": true
     }
+  },
+  "resolutions": {
+    "electron-installer-redhat@npm:^4.0.0": "patch:electron-installer-redhat@npm%3A4.0.0#~/.yarn/patches/electron-installer-redhat-npm-4.0.0-4caad34a9a.patch"
   }
 }

@@ -2496,9 +2496,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron-installer-redhat@npm:^4.0.0":
+"electron-installer-redhat@npm:4.0.0":
   version: 4.0.0
   resolution: "electron-installer-redhat@npm:4.0.0"
+  dependencies:
+    "@malept/cross-spawn-promise": "npm:^2.0.0"
+    debug: "npm:^4.1.1"
+    electron-installer-common: "npm:^0.10.3"
+    which: "npm:^5.0.0"
+    word-wrap: "npm:^1.2.4"
+    yargs: "npm:^18.0.0"
+  bin:
+    electron-installer-redhat: src/cli.js
+  checksum: 10c0/1916be431a7fe83dfa03fd46e636506cbed114db4584445c51e26832b57fefe49783dc38896b57270cf3de9a0672438ce5c5f04e6c6f60cf714aab80245476ae
+  conditions: (os=darwin | os=linux)
+  languageName: node
+  linkType: hard
+
+"electron-installer-redhat@patch:electron-installer-redhat@npm%3A4.0.0#~/.yarn/patches/electron-installer-redhat-npm-4.0.0-4caad34a9a.patch":
+  version: 4.0.0
+  resolution: "electron-installer-redhat@patch:electron-installer-redhat@npm%3A4.0.0#~/.yarn/patches/electron-installer-redhat-npm-4.0.0-4caad34a9a.patch::version=4.0.0&hash=f0834c"
   dependencies:
     "@malept/cross-spawn-promise": "npm:^2.0.0"
     debug: "npm:^4.1.1"
