@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Excalidraw, MainMenu, exportToSvg, serializeAsJSON } from "@excalidraw/excalidraw";
-import { ExcalidrawAPIRefValue, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types';
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
+import '@excalidraw/excalidraw/index.css';
 
 import Dialog from './dialog';
 
@@ -15,13 +16,13 @@ export interface CanvasDialogProps {
 }
 
 export default function CanvasDialog(props: CanvasDialogProps) {
-  const [excalidrawAPI, setExcalidrawAPI] = React.useState<ExcalidrawAPIRefValue | null>(null);
+  const [excalidrawAPI, setExcalidrawAPI] = React.useState<ExcalidrawImperativeAPI | null>(null);
 
   return <Dialog open={props.open} style={{ height: "100%", width: "100%" }}>
-    <Excalidraw ref={(api) => setExcalidrawAPI(api)}>
+    <Excalidraw excalidrawAPI={setExcalidrawAPI}>
       <MainMenu>
         <MainMenu.Item onSelect={async () => {
-          if (excalidrawAPI?.ready) {
+          if (excalidrawAPI != null) {
             const elements = excalidrawAPI.getSceneElements();
             const appState = excalidrawAPI.getAppState();
             const files = excalidrawAPI.getFiles();

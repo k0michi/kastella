@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as chroma from 'chroma-js';
+import chroma from 'chroma-js';
 
 import { CommonDialog, CommonDialogButton, CommonDialogButtons, CommonDialogButtonsLeft, CommonDialogButtonsRight, CommonDialogTextInput, CommonDialogTitle } from './common-dialog';
 import { DivDialogRow } from './explorer-pane';

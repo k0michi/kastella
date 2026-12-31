@@ -5,7 +5,7 @@ import * as path from 'path';
 import * as fs from 'fs/promises';
 import { mkdirSync } from 'fs';
 import { now } from '@k0michi/now';
-import * as mime from 'mime';
+import mime from 'mime';
 import * as os from 'os';
 import * as crypto from 'crypto';
 
