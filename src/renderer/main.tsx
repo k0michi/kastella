@@ -72,6 +72,7 @@ const lightTheme: Theme = {
 const GlobalStyle = createGlobalStyle`
   html {
     color: ${props => props.theme.color};
+    background-color: ${props => props.theme.colorEditor};
     -webkit-font-smoothing: antialiased;
     word-break: break-all;
   }
