@@ -25,7 +25,6 @@ import CanvasNodeContent from './node-content/canvas-node-content';
 import { elementToInlineNode } from '../tree';
 import { isHTMLEmpty, parseHTMLFragment } from '../html';
 import { isSupportedImageFileType, isSupportedTextFileType } from '../../common/file-type';
-import { NodeMenu } from '../../common/menu';
 import { RegExpression } from '../reg-expression';
 
 const DivEditorPane = styled.div`
@@ -651,13 +650,7 @@ export default function EditorPane() {
                   itemStyle={itemStyle}
                   listStyleType={listStyleType}
                 >
-                  <DivNode $block={tagInline} $selected={isSelected} onContextMenu={async e => {
-                    e.preventDefault();
-
-                    const menu = await bridge.showNodeMenu();
-
-                    // TODO
-                  }}>
+                  <DivNode $block={tagInline} $selected={isSelected}>
                     {content}
                     {tags}
                   </DivNode>
