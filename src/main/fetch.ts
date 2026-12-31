@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import { JSDOM } from 'jsdom';
 import * as contentType from 'content-type';
 import charset from 'charset';
@@ -23,7 +22,7 @@ export async function fetchMeta(url: string): Promise<FetchedMeta> {
   }
 
   if (type == 'text/html' || type == 'application/xhtml+xml') {
-    const responseBuffer = await response.buffer();
+    const responseBuffer = Buffer.from(await response.arrayBuffer());
     const encoding = charset(response.headers.get('content-type')!, responseBuffer) ?? 'utf8';
     const decoded = decode(responseBuffer, encoding);
     const dom = new JSDOM(decoded);
@@ -42,7 +41,7 @@ export async function fetchMeta(url: string): Promise<FetchedMeta> {
       modified
     };
   } else if (type == 'application/xml' || type == 'text/xml') {
-    const responseBuffer = await response.buffer();
+    const responseBuffer = Buffer.from(await response.arrayBuffer());
     const encoding = charset(response.headers.get('content-type')!, responseBuffer) ?? 'utf8';
     const decoded = decode(responseBuffer, encoding);
     const dom = new JSDOM(decoded);

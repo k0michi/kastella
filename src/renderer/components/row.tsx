@@ -1,4 +1,4 @@
-import { IconGripVertical } from '@tabler/icons';
+import { IconGripVertical } from '@tabler/icons-react';
 import * as React from 'react';
 import { useModel, useObservable } from 'kyoka';
 import Model from '../model';

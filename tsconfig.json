@@ -15,10 +15,6 @@
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "paths": {
-      // Its package.json "exports" does not expose the bundled typings
-      "@tabler/icons": ["./node_modules/@tabler/icons/icons-react/index.d.ts"]
-    },
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,

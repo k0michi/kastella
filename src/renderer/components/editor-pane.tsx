@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import * as mime from 'mime';
+import mime from 'mime';
 import { useModel, useObservable } from 'kyoka';
 import ContentEditable from 'react-contenteditable'
 import styled from 'styled-components';
-import * as chroma from 'chroma-js';
+import chroma from 'chroma-js';
 
 import { isHTTPURL } from '../utils';
 import Model, { DirectoryView, ViewType } from '../model.js';
