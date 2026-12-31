@@ -21,7 +21,9 @@ module.exports = {
     appBundleId: isStable ? "com.koyomiji.kastella" : "com.koyomiji.kastella.dev",
     // Must match "bin" of the Linux packages
     ...(process.platform === "linux" && { executableName: packageName }),
-    icon: "assets/kastella"
+    icon: "assets/kastella",
+    // Only ship what is needed at runtime
+    ignore: [/^\/(?!(assets|dist|node_modules|package\.json)(\/|$))/]
   },
   hooks: {
     // Packaging an old stable build as Kastella Dev would open the real notes
