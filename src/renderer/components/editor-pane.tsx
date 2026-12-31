@@ -167,7 +167,7 @@ export default function EditorPane() {
       e.stopPropagation();
 
       for (const f of e.dataTransfer!.files) {
-        const filePath = f.path;
+        const filePath = bridge.getPathForFile(f);
         const mimeType = mime.getType(filePath);
 
         if (isSupportedImageFileType(mimeType)) {

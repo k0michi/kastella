@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    # Every branch, but no tags, which release.yml handles
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  # Used by release.yml
+  workflow_call:
+    inputs:
+      channel:
+        type: string
+        default: dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' && github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    # Branches of this repository are already covered by the push event
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      KASTELLA_CHANNEL: ${{ inputs.channel || 'dev' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # Provides the Yarn version pinned in package.json. Node.js 25+ no longer
+      # bundles it, and --force replaces the runner's preinstalled Yarn 1.
+      - name: Enable Corepack
+        run: |
+          npm install --global --force corepack
+          corepack enable
+      - run: yarn install --immutable
+      - run: yarn typecheck
+      - run: yarn test
+      - name: Install rpmbuild
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes rpm
+      # Builds the bundles, the app and its installers
+      - run: yarn make
+      # electron-forge can exit 0 without output (seen on Node.js 26)
+      - name: Verify installers
+        shell: bash
+        run: test -n "$(find out/make -type f)"
+      - name: Upload installers
+        if: inputs.channel == 'stable'
+        uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            out/make/**/*.zip
+            out/make/**/*.exe
+            out/make/**/*.deb
+            out/make/**/*.rpm

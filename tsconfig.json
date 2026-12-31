@@ -1,27 +1,33 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "useDefineForClassFields": true,
     "lib": [
       "DOM",
       "DOM.Iterable",
       "ESNext"
     ],
-    "allowJs": false,
+    "types": [
+      "node",
+      "vite/client"
+    ],
     "skipLibCheck": true,
-    "esModuleInterop": false,
-    "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
+    "paths": {
+      // Its package.json "exports" does not expose the bundled typings
+      "@tabler/icons": ["./node_modules/@tabler/icons/icons-react/index.d.ts"]
+    },
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx"
   },
   "include": [
-    "src/renderer",
-    "src/common"
+    "src",
+    "test",
+    "*.ts",
+    "*.mts"
   ]
 }

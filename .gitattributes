@@ -1,0 +1,2 @@
+# Yarn checks the hash of these files, so keep them unchanged on Windows
+.yarn/patches/*.patch text eol=lf

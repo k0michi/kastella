@@ -7,7 +7,7 @@ export interface ChannelType {
   readLibrary: () => Promise<string>;
   writeLibrary: (content: string) => Promise<void>;
   copyFile: (id: string, filePath: string) => Promise<void>;
-  readFile: (id: string) => Promise<Uint8Array>;
+  readFile: (id: string) => Promise<Uint8Array<ArrayBuffer>>;
   readTextFile: (id: string) => Promise<string>;
   removeFile: (id: string) => Promise<void>;
   basename: (filePath: string) => string;
