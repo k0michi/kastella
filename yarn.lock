@@ -3663,7 +3663,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.3.3":
+"dompurify@npm:^3.3.3, dompurify@npm:^3.5.2":
   version: 3.5.2
   resolution: "dompurify@npm:3.5.2"
   dependencies:
@@ -4718,6 +4718,7 @@ __metadata:
     charset: "npm:^1.0.1"
     chroma-js: "npm:^3"
     content-type: "npm:^3"
+    dompurify: "npm:^3.5.2"
     electron: "npm:^45"
     electron-squirrel-startup: "npm:^1.0.0"
     electron-vite: "npm:^6"
