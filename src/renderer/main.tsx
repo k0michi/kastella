@@ -3,7 +3,8 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 import EditorPane from './components/editor-pane';
 import ExplorerPane from './components/explorer-pane';
-import Model from './model';
+import LibraryError from './components/library-error';
+import Model, { LibraryState } from './model';
 import StatusBar from './components/status-bar';
 import 'katex/dist/katex.css'
 import 'modern-normalize/modern-normalize.css';
@@ -128,6 +129,7 @@ window.addEventListener('beforeunload', e => {
 function App() {
   const model = useModel<Model>();
   const darkMode = useObservable(model.darkMode);
+  const libraryState = useObservable(model.libraryState);
 
   // https://codesandbox.io/s/react-resizable-sidebar-kz9de
   const sidebarRef = React.useRef<HTMLDivElement>(null);
@@ -160,7 +162,8 @@ function App() {
 
   return <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
     <GlobalStyle />
-    <DivLayoutRoot>
+    {libraryState == LibraryState.Failed ? <LibraryError message={model.libraryError} /> : null}
+    {libraryState == LibraryState.Ready ? <DivLayoutRoot>
       <ToolBar />
       <DivMain>
         <ExplorerPane ref={sidebarRef} width={sidebarWidth} />
@@ -168,7 +171,7 @@ function App() {
         <EditorPane />
       </DivMain>
       <StatusBar />
-    </DivLayoutRoot>
+    </DivLayoutRoot> : null}
   </ThemeProvider>;
 }
 

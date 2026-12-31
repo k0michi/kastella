@@ -4,7 +4,8 @@ import { NodeMenu, TagMenu } from "./menu";
 import { FileKind } from "./file-type";
 
 export interface ChannelType {
-  readLibrary: () => Promise<string>;
+  // null if there is no library yet
+  readLibrary: () => Promise<string | null>;
   writeLibrary: (content: string) => Promise<void>;
   copyFile: (id: string, filePath: string) => Promise<void>;
   readFile: (id: string) => Promise<Uint8Array<ArrayBuffer>>;

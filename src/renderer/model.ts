@@ -35,6 +35,12 @@ export interface DateView extends View {
   date: string;
 }
 
+export enum LibraryState {
+  Loading = 'loading',
+  Ready = 'ready',
+  Failed = 'failed'
+}
+
 export interface Status {
   id: string;
   message: string;
@@ -51,6 +57,9 @@ export interface Range {
 
 export default class Model {
   library: LibraryModel;
+  // The library must not be edited or saved unless this is Ready
+  libraryState = new Observable<LibraryState>(LibraryState.Loading);
+  libraryError: string | undefined;
 
   view = new Observable<View | undefined>(undefined);
   saving = new Observable<boolean>(false);
@@ -248,11 +257,28 @@ export default class Model {
   // File System
 
   async loadLibrary() {
-    const json = await bridge.readLibrary();
-    this.library.initializeFromJSON(json);
+    try {
+      const json = await bridge.readLibrary();
+
+      if (json != null) {
+        await this.library.initializeFromJSON(json);
+      }
+    } catch (e) {
+      console.error(e);
+      this.libraryError = e instanceof Error ? e.message : String(e);
+      this.libraryState.set(LibraryState.Failed);
+      return;
+    }
+
+    this.libraryState.set(LibraryState.Ready);
   }
 
   async saveLibrary() {
+    // Saving now would replace the existing notes with a blank library
+    if (this.libraryState.get() != LibraryState.Ready) {
+      return;
+    }
+
     const delay = 2 * 1000;
     this.saveSchedule = Date.now() + delay;
     bridge.setEdited(true);
@@ -274,7 +300,12 @@ export default class Model {
         const elapsed = end - start;
         this.setStatusFor(`Saved! (${round(elapsed, 2)} ms)`);
         bridge.setEdited(false);
-      }).bind(this));
+      }).bind(this)).catch(e => {
+        console.error(e);
+        this.savePromise = null;
+        this.saving.set(false);
+        this.setStatus('Failed to save');
+      });
     }).bind(this);
 
     const timeout = (() => {

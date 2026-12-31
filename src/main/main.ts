@@ -10,6 +10,7 @@ import * as os from 'os';
 import * as crypto from 'crypto';
 
 import { fetchFile, fetchMeta } from './fetch.js';
+import { readLibraryFile, writeLibraryFile } from './library-file.js';
 import { FileKind, FileType } from '../common/file-type.js';
 import { ChannelType, Channel, Handler } from '../common/ipc.js';
 import { NodeMenu, TagMenu } from '../common/menu.js';
@@ -164,14 +165,11 @@ function handle<C extends keyof ChannelType>(channel: C, handler: Handler<Channe
 }
 
 handle(Channel.readLibrary, async e => {
-  const filePath = path.join(libraryPath, 'data.json');
-  return await fs.readFile(filePath, 'utf-8');
+  return await readLibraryFile(libraryPath, libraryPath == defaultLibraryPath);
 });
 
 handle(Channel.writeLibrary, async (e, content: string) => {
-  const filePath = path.join(libraryPath, 'data.json');
-  await fs.mkdir(libraryPath, { recursive: true });
-  return await fs.writeFile(filePath, content);
+  await writeLibraryFile(libraryPath, content);
 });
 
 handle(Channel.copyFile, async (e, id: string, filePath: string) => {

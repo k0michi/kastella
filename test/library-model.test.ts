@@ -97,9 +97,9 @@ describe('current version', () => {
     expect(['root', 'master', 'dir', 'a', 'b', 'c', 'trash'].map(id => library.getNode(id).index)).toEqual([0, 1, 2, 3, 4, 5, 6]);
   });
 
-  test('is rejected if it is newer than the app', () => {
+  test('is rejected if it is newer than the app', async () => {
     const library = new LibraryModel();
-    expect(() => library.initializeFromJSON(JSON.stringify({ ...data, version: LIBRARY_VERSION + 1 }))).toThrow('not compatible');
+    await expect(library.initializeFromJSON(JSON.stringify({ ...data, version: LIBRARY_VERSION + 1 }))).rejects.toThrow('not compatible');
   });
 });
 
