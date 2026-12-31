@@ -1,6 +1,6 @@
 // Modules to control application life and create native browser window
 
-import { app, BrowserWindow, dialog, Event, ipcMain, shell, nativeTheme, IpcMainInvokeEvent, Menu } from 'electron';
+import { app, BrowserWindow, dialog, Event, ipcMain, shell, nativeTheme, IpcMainInvokeEvent, Menu, protocol } from 'electron';
 import * as path from 'path';
 import * as fs from 'fs/promises';
 import { mkdirSync } from 'fs';
@@ -10,6 +10,7 @@ import * as os from 'os';
 import * as crypto from 'crypto';
 import isSquirrelEvent from 'electron-squirrel-startup';
 
+import { APP_SCHEME, APP_URL, createAppHandler } from './app-protocol.js';
 import { fetchFile, fetchMeta } from './fetch.js';
 import { readLibraryFile, writeLibraryFile } from './library-file.js';
 import { FileKind, FileType } from '../common/file-type.js';
@@ -19,6 +20,7 @@ import { TagMenu } from '../common/menu.js';
 // Paths
 // Set by electron-vite in development
 const devURL = new URL(process.env.ELECTRON_RENDERER_URL ?? 'http://localhost:5173').href;
+const pageURL = app.isPackaged ? APP_URL : devURL;
 const configFileName = 'config.json';
 const deviceIDFileName = 'device.json';
 
@@ -37,6 +39,11 @@ if (isDevChannel) {
 
 const userDataPath = app.getPath('userData');
 let defaultLibraryPath = path.join(userDataPath, 'library');
+
+// Must be called before the app is ready
+protocol.registerSchemesAsPrivileged([
+  { scheme: APP_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }
+]);
 
 // Variables
 let mainWindow: BrowserWindow | undefined;
@@ -106,14 +113,10 @@ function createWindow() {
     icon: path.join(__dirname, '../../assets/kastella_512.png')
   });
 
-  if (app.isPackaged) {
-    mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'))
-  } else {
-    mainWindow.loadURL(devURL);
-  }
+  mainWindow.loadURL(pageURL);
 
   function handleNavigate(e: Event, url: string) {
-    if (url != devURL) {
+    if (url != pageURL) {
       e.preventDefault();
       shell.openExternal(url);
     }
@@ -122,7 +125,7 @@ function createWindow() {
   mainWindow.webContents.on('will-navigate', handleNavigate);
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url == devURL) {
+    if (url == pageURL) {
       return { action: 'allow' };
     }
 
@@ -147,6 +150,7 @@ app.whenReady().then(async () => {
   await loadConfig();
   await loadDeviceID();
   libraryPath = getLibraryPath();
+  protocol.handle(APP_SCHEME, createAppHandler(path.join(__dirname, '../renderer')));
 
   createWindow();
 
