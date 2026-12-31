@@ -20,7 +20,7 @@
     "clean": "node clean.mts"
   },
   "dependencies": {
-    "@excalidraw/excalidraw": "^0.15.2",
+    "@excalidraw/excalidraw": "^0.18",
     "@js-joda/core": "^6",
     "@k0michi/now": "^0.0.1",
     "@tabler/icons-react": "^3",
