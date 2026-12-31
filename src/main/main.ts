@@ -3,6 +3,7 @@
 import { app, BrowserWindow, dialog, Event, ipcMain, shell, nativeTheme, IpcMainInvokeEvent, Menu } from 'electron';
 import * as path from 'path';
 import * as fs from 'fs/promises';
+import { mkdirSync } from 'fs';
 import { now } from '@k0michi/now';
 import * as mime from 'mime';
 import * as os from 'os';
@@ -18,6 +19,20 @@ import { NodeMenu, TagMenu } from '../common/menu.js';
 const devURL = new URL(process.env.ELECTRON_RENDERER_URL ?? 'http://localhost:5173').href;
 const configFileName = 'config.json';
 const deviceIDFileName = 'device.json';
+
+// The channel is fixed at build time and cannot be changed at launch. An
+// unpackaged run is always the development channel, whatever was built.
+const isDevChannel = __CHANNEL__ !== 'stable' || !app.isPackaged;
+
+// Keep development data away from the notes of the installed app. This must run
+// before anything reads the userData path, and also overrides --user-data-dir.
+if (isDevChannel) {
+  const devUserDataPath = path.join(app.getPath('appData'), 'Kastella Dev');
+  mkdirSync(devUserDataPath, { recursive: true });
+  app.setName('Kastella Dev');
+  app.setPath('userData', devUserDataPath);
+}
+
 const userDataPath = app.getPath('userData');
 let defaultLibraryPath = path.join(userDataPath, 'library');
 
@@ -70,11 +85,10 @@ async function loadDeviceID() {
 }
 
 function getLibraryPath() {
-  if (!app.isPackaged) {
-    // Development
-    return './library';
+  if (isDevChannel) {
+    // Never follow a configured path, which could point to real notes
+    return defaultLibraryPath;
   }
-
 
   return config.libraryPath ?? defaultLibraryPath;
 }

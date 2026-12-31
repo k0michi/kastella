@@ -1,9 +1,13 @@
 import { defineConfig } from 'electron-vite';
 import react from '@vitejs/plugin-react';
 
+// Stable builds must be requested explicitly (see package.json)
+const channel = process.env.KASTELLA_CHANNEL === 'stable' ? 'stable' : 'dev';
+
 // https://electron-vite.org/config/
 export default defineConfig({
   main: {
+    define: { __CHANNEL__: JSON.stringify(channel) },
     build: {
       outDir: 'dist/main',
       lib: { entry: 'src/main/main.ts' }

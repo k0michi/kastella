@@ -23,8 +23,12 @@ Kastella is still unstable and incomplete, however, I'll maintain this as long a
 $ git clone https://github.com/k0michi/kastella
 $ cd kastella
 $ yarn install
-$ yarn package
+$ yarn package:stable
 ```
+
+## Development
+
+`yarn start`, `yarn package` and `yarn make` produce **Kastella Dev**, a separate app with its own notes and settings. Use `yarn package:stable` or `yarn make:stable` to build the stable version.
 
 ## License
 

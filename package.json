@@ -11,7 +11,9 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "package": "yarn build && electron-forge package",
+    "package:stable": "KASTELLA_CHANNEL=stable yarn package",
     "make": "yarn build && electron-forge make",
+    "make:stable": "KASTELLA_CHANNEL=stable yarn make",
     "clean": "node clean.mts"
   },
   "dependencies": {
