@@ -33,10 +33,10 @@
     "kyoka": "^0.0.3",
     "mime": "^4",
     "modern-normalize": "^3",
-    "react": "^18.2.0",
+    "react": "^19",
     "react-contenteditable": "^3.3.7",
-    "react-dom": "^18.2.0",
-    "styled-components": "^5",
+    "react-dom": "^19",
+    "styled-components": "^6",
     "uuid": "^14"
   },
   "devDependencies": {
@@ -49,9 +49,8 @@
     "@types/chroma-js": "^3",
     "@types/jsdom": "^30",
     "@types/node": "^24",
-    "@types/react": "^18.0.15",
-    "@types/react-dom": "^18.0.6",
-    "@types/styled-components": "^5.1.26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
     "electron": "^45",
     "electron-vite": "^6",
@@ -66,6 +65,7 @@
     }
   },
   "resolutions": {
+    "kyoka/react": "^19",
     "electron-installer-redhat@npm:^4.0.0": "patch:electron-installer-redhat@npm%3A4.0.0#~/.yarn/patches/electron-installer-redhat-npm-4.0.0-4caad34a9a.patch"
   }
 }

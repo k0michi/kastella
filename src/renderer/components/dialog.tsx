@@ -25,9 +25,5 @@ export default function Dialog(props: DialogProps) {
         props.onEscape(e);
       }
     }
-
-    if (props.onChange) {
-      props.onChange(e);
-    }
   }} ref={ref}>{props.children}</dialog>
 }

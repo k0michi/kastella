@@ -103,7 +103,7 @@ export default function EditorPane() {
 
   const editorRef = React.useRef<HTMLDivElement>(null);
   const nodesRef = React.useRef<HTMLDivElement>(null);
-  const inputRef = React.useRef<HTMLTextAreaElement>(null);
+  const inputRef = React.useRef<HTMLElement>(null!);
 
   React.useEffect(() => {
     const onWheel = (e: Event) => {
@@ -671,16 +671,16 @@ export default function EditorPane() {
               empty={isHTMLEmpty(input)}
               disallowDrag={true}>
               <ContentEditable style={{ outline: 'none' }} innerRef={inputRef} onChange={e => model.setInput(e.target.value)}
-                onFocus={e => {
+                onFocus={() => {
                   model.setSelected(undefined);
                 }}
-                onKeyDown={e => {
+                onKeyDown={(e: React.KeyboardEvent) => {
                   if (e.key == 'Enter' && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     confirm(model.input.get());
                   }
                 }}
-                onPaste={e => {
+                onPaste={(e: React.ClipboardEvent) => {
                   e.preventDefault();
                   // Paste as plain text
                   let paste = e.clipboardData.getData('text');

@@ -50,8 +50,8 @@ export interface CommonDialogButtonProps extends React.ButtonHTMLAttributes<HTML
   highlighted?: boolean;
 }
 
-export function CommonDialogButton(props: CommonDialogButtonProps) {
-  return <ButtonCommonDialogButton $disabled={props.disabled} $highlighted={props.highlighted} {...props} />
+export function CommonDialogButton({ highlighted, ...props }: CommonDialogButtonProps) {
+  return <ButtonCommonDialogButton $disabled={props.disabled} $highlighted={highlighted} {...props} />
 }
 
 export const InputCommonDialogTextInput = styled.input<{ $invalid?: boolean }>`
@@ -66,6 +66,6 @@ export interface CommonDialogTextInputProps extends React.InputHTMLAttributes<HT
   invalid?: boolean;
 }
 
-export function CommonDialogTextInput(props: CommonDialogTextInputProps) {
-  return <InputCommonDialogTextInput {...props} $invalid={props.invalid} type="text" />
+export function CommonDialogTextInput({ invalid, ...props }: CommonDialogTextInputProps) {
+  return <InputCommonDialogTextInput {...props} $invalid={invalid} type="text" />
 }
