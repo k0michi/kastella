@@ -5,7 +5,7 @@
   "author": "k0michi",
   "license": "MIT",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "main": "dist/main/main.js",
   "scripts": {
     "copy-assets": "node copy-assets.mts",
