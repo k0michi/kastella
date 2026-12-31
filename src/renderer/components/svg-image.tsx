@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { File } from '../node';
+import { sanitizeSVG } from '../sanitize-svg';
 
 export interface SVGImageProps {
   className?: string;
@@ -11,7 +12,7 @@ export default function SVGImage(props: SVGImageProps) {
 
   React.useEffect(() => {
     bridge.readTextFile(props.file.id).then(text => {
-      setContent(text);
+      setContent(sanitizeSVG(text));
     });
   }, [props.file.id]);
 

@@ -30,7 +30,12 @@ export default defineConfig({
     root: '.',
     base: './',
     publicDir: 'public',
-    plugins: [react()],
+    plugins: [react(), {
+      // React Refresh needs an inline script. Only for the development server
+      name: 'allow-inline-scripts',
+      apply: 'serve',
+      transformIndexHtml: html => html.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
+    }],
     build: {
       outDir: 'dist/renderer',
       target: 'esnext',

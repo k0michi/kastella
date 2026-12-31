@@ -1,3 +1,4 @@
+import './excalidraw-assets';
 import { ModelProvider, useModel, useObservable } from 'kyoka';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
