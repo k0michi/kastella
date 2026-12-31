@@ -923,15 +923,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@js-joda/timezone@npm:^2.15.0":
-  version: 2.18.0
-  resolution: "@js-joda/timezone@npm:2.18.0"
-  peerDependencies:
-    "@js-joda/core": ">=1.11.0"
-  checksum: 10c0/2077f6f424226c26b871c3d1f9bfa4a2551031b820f91f4066f231f0b7db36f197e9ad95717055bcd04720712462ba5be0a39d48989b00b8547db2475d029531
-  languageName: node
-  linkType: hard
-
 "@k0michi/now-darwin-arm64@npm:0.0.1":
   version: 0.0.1
   resolution: "@k0michi/now-darwin-arm64@npm:0.0.1"
@@ -1443,13 +1434,6 @@ __metadata:
   dependencies:
     undici-types: "npm:>=7.24.0 <7.24.7"
   checksum: 10c0/3f58465bcb7d413f0d1677a1d32b42a786e4649d02f0aeea185ba99b7cdfa881c1f491121ed05c57df1372249a26428a55d0f647fe60d6faacb394b659ce969a
-  languageName: node
-  linkType: hard
-
-"@types/prismjs@npm:^1.26.0":
-  version: 1.26.0
-  resolution: "@types/prismjs@npm:1.26.0"
-  checksum: 10c0/dce1388a626c20b95fa2715917deef5a401eec33e9e181f202840ee3b3c7d8a84d5558c834af4c29b8e007741a6a18639b074db8ecccdd6e7de15280fc4dfdd2
   languageName: node
   linkType: hard
 
@@ -3122,13 +3106,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"immer@npm:^9.0.15":
-  version: 9.0.21
-  resolution: "immer@npm:9.0.21"
-  checksum: 10c0/03ea3ed5d4d72e8bd428df4a38ad7e483ea8308e9a113d3b42e0ea2cc0cc38340eb0a6aca69592abbbf047c685dbda04e3d34bf2ff438ab57339ed0a34cc0a05
-  languageName: node
-  linkType: hard
-
 "imurmurhash@npm:^0.1.4":
   version: 0.1.4
   resolution: "imurmurhash@npm:0.1.4"
@@ -3421,7 +3398,6 @@ __metadata:
     "@electron-forge/maker-zip": "npm:^8"
     "@excalidraw/excalidraw": "npm:^0.15.2"
     "@js-joda/core": "npm:^5.4.2"
-    "@js-joda/timezone": "npm:^2.15.0"
     "@k0michi/now": "npm:^0.0.1"
     "@tabler/icons": "npm:^1.111.0"
     "@types/charset": "npm:^1.0.2"
@@ -3432,7 +3408,6 @@ __metadata:
     "@types/mime": "npm:^3.0.1"
     "@types/node": "npm:^24"
     "@types/node-fetch": "npm:^2.6.2"
-    "@types/prismjs": "npm:^1.26.0"
     "@types/react": "npm:^18.0.15"
     "@types/react-dom": "npm:^18.0.6"
     "@types/styled-components": "npm:^5.1.26"
@@ -3444,15 +3419,12 @@ __metadata:
     electron: "npm:^45"
     electron-squirrel-startup: "npm:^1.0.0"
     electron-vite: "npm:^6"
-    immer: "npm:^9.0.15"
     jsdom: "npm:^20.0.2"
     katex: "npm:^0.16.3"
-    keycode-js: "npm:^3.1.0"
     kyoka: "npm:^0.0.3"
     mime: "npm:^3.0.0"
     modern-normalize: "npm:^1.1.0"
     node-fetch: "npm:2"
-    prismjs: "npm:^1.29.0"
     react: "npm:^18.2.0"
     react-contenteditable: "npm:^3.3.7"
     react-dom: "npm:^18.2.0"
@@ -3475,13 +3447,6 @@ __metadata:
   bin:
     katex: cli.js
   checksum: 10c0/895f917c5586d68b5ca66b43a25d22a130d1cf897fe480fc6392e12e7eb77d8a86a534597576ac22c1954fa88fc3962613806ef2809adb7539a8ea16402fb7b7
-  languageName: node
-  linkType: hard
-
-"keycode-js@npm:^3.1.0":
-  version: 3.1.0
-  resolution: "keycode-js@npm:3.1.0"
-  checksum: 10c0/38b8c5b6a6a15e635a635c2cde2b8e92f475208544a6262f3da57b9ba8b61076412cfddf1f3316286c6be031fed52755ec5f6b4697746fb41bf53c1accc2dbe8
   languageName: node
   linkType: hard
 
@@ -4309,13 +4274,6 @@ __metadata:
   version: 1.1.2
   resolution: "prelude-ls@npm:1.1.2"
   checksum: 10c0/7284270064f74e0bb7f04eb9bff7be677e4146417e599ccc9c1200f0f640f8b11e592d94eb1b18f7aa9518031913bb42bea9c86af07ba69902864e61005d6f18
-  languageName: node
-  linkType: hard
-
-"prismjs@npm:^1.29.0":
-  version: 1.29.0
-  resolution: "prismjs@npm:1.29.0"
-  checksum: 10c0/d906c4c4d01b446db549b4f57f72d5d7e6ccaca04ecc670fb85cea4d4b1acc1283e945a9cbc3d81819084a699b382f970e02f9d1378e14af9808d366d9ed7ec6
   languageName: node
   linkType: hard
 
