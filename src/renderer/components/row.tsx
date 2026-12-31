@@ -2,6 +2,7 @@ import { IconGripVertical } from '@tabler/icons-react';
 import * as React from 'react';
 import { useModel, useObservable } from 'kyoka';
 import Model from '../model';
+import Timestamp from '../timestamp';
 import styled from 'styled-components';
 
 const Td = styled.td`
@@ -31,9 +32,19 @@ const TdIndex = styled(Td) <{ $empty?: boolean }>`
   width: 0px;
 `;
 
+const TdDate = styled(Td)`
+  color: ${props => props.theme.colorEditorIndex};
+  padding-right: 4px;
+  text-align: right;
+  white-space: nowrap;
+  font-style: italic;
+  width: 0px;
+`;
+
 export interface RowProps {
   id: string | null;
   index: number;
+  date?: Timestamp;
   pseudoIndex: number;
   depth: number;
   itemStyle?: string;
@@ -47,6 +58,7 @@ export default function Row(props: RowProps) {
   const model = useModel<Model>();
   const hovered = useObservable(model.hovered);
   const lineNumberVisibility = useObservable(model.lineNumberVisibility);
+  const dateVisibility = useObservable(model.dateVisibility);
 
   return <tr data-type="node" data-id={props.id} data-index={props.pseudoIndex}>
     <TdGrip>{props.disallowDrag != true && props.id == hovered ?
@@ -64,6 +76,7 @@ export default function Row(props: RowProps) {
       : null}
     </TdGrip>
     {lineNumberVisibility ? <TdIndex $empty={props.empty}>{props.index!}</TdIndex> : null}
+    {dateVisibility ? <TdDate>{props.date?.asString()}</TdDate> : null}
     <td className='node-wrapper' style={{
       marginLeft: `${(props.depth) * 16}px`,
       display: props.itemStyle == undefined ? 'block' : 'list-item',

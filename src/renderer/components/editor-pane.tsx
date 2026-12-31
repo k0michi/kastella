@@ -645,6 +645,7 @@ export default function EditorPane() {
                   key={id}
                   id={id}
                   index={n.index!}
+                  date={n.created}
                   pseudoIndex={i}
                   depth={n.depth! - baseDepth}
                   itemStyle={itemStyle}

@@ -74,7 +74,7 @@ export default function EditorBar() {
         <input checked={lineNumberVisibility} type="checkbox" id="line-number-visibility" onChange={e => {
           model.setLineNumberVisibility(e.target.checked);
         }} />
-        <label htmlFor="line-number">Line number</label>
+        <label htmlFor="line-number-visibility">Line number</label>
       </DivUnselectable>
       <DivUnselectable>
         <input checked={dateVisibility} type="checkbox" id="date-visibility" onChange={e => {
