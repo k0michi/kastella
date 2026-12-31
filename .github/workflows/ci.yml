@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Used by release.yml
+  workflow_call:
+    inputs:
+      channel:
+        type: string
+        default: dev
 
 permissions:
   contents: read
@@ -20,7 +26,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      KASTELLA_CHANNEL: ${{ inputs.channel || 'dev' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,9 +43,23 @@ jobs:
       - run: yarn install --immutable
       - run: yarn typecheck
       - run: yarn test
-      # Also builds the main, preload and renderer bundles
-      - run: yarn package
+      - name: Install rpmbuild
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes rpm
+      # Builds the bundles, the app and its installers
+      - run: yarn make
       # electron-forge can exit 0 without output (seen on Node.js 26)
-      - name: Verify package output
+      - name: Verify installers
         shell: bash
-        run: test -n "$(find out -name app -type d -path '*esources/app')"
+        run: test -n "$(find out/make -type f)"
+      - name: Upload installers
+        if: inputs.channel == 'stable'
+        uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            out/make/**/*.zip
+            out/make/**/*.exe
+            out/make/**/*.deb
+            out/make/**/*.rpm

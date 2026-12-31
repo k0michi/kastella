@@ -1,6 +1,9 @@
 {
   "name": "kastella",
   "productName": "Kastella",
+  "description": "Personal note app",
+  "author": "k0michi",
+  "license": "MIT",
   "private": true,
   "version": "0.0.0",
   "main": "dist/main/main.js",
