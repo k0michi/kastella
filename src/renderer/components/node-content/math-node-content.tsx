@@ -22,7 +22,9 @@ export default function MathNodeContent(props: MathNodeContentProps) {
   return <DivMath dangerouslySetInnerHTML={{
     __html: katex.renderToString(props.node.expression, {
       displayMode: true,
-      strict: true,
+      // A saved expression must never keep the other notes from being shown
+      strict: false,
+      throwOnError: false,
       trust: false,
     })
   }}>
