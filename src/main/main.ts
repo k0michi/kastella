@@ -8,6 +8,7 @@ import { now } from '@k0michi/now';
 import mime from 'mime';
 import * as os from 'os';
 import * as crypto from 'crypto';
+import isSquirrelEvent from 'electron-squirrel-startup';
 
 import { fetchFile, fetchMeta } from './fetch.js';
 import { readLibraryFile, writeLibraryFile } from './library-file.js';
@@ -137,6 +138,12 @@ function createWindow() {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(async () => {
+  // The Windows installer starts the app on install, update and uninstall to
+  // let it update its shortcuts. electron-squirrel-startup does so and quits.
+  if (isSquirrelEvent) {
+    return;
+  }
+
   await loadConfig();
   await loadDeviceID();
   libraryPath = getLibraryPath();
