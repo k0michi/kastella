@@ -22,6 +22,19 @@ module.exports = {
     // Must match "bin" of the Linux packages
     ...(process.platform === "linux" && { executableName: packageName }),
     icon: "assets/kastella",
+    // Packaging breaks the signature that Electron ships with, and macOS reports
+    // a downloaded app with a broken signature as damaged. An ad-hoc signature
+    // needs no Apple Developer account.
+    osxSign: {
+      identity: "-",
+      identityValidation: false,
+      preAutoEntitlements: false,
+      preEmbedProvisioningProfile: false,
+      continueOnError: false,
+      // The hardened runtime would refuse to load Electron Framework, since
+      // ad-hoc signatures have no team ID
+      optionsForFile: () => ({ hardenedRuntime: false, timestamp: "none" })
+    },
     // Only ship what is needed at runtime
     ignore: [/^\/(?!(assets|dist|node_modules|package\.json)(\/|$))/]
   },
