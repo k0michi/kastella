@@ -32,7 +32,7 @@ $ yarn package:stable
 
 ## Release
 
-Versions follow [Semantic Versioning](https://semver.org/), and tags have no `v` prefix. Set `version` in `package.json`, commit it to `main`, and push a tag with the same name:
+Versions follow [Semantic Versioning](https://semver.org/). Set `version` in `package.json`, commit it to `main`, and push a tag with the same name:
 
 ```
 $ git tag 1.2.3
