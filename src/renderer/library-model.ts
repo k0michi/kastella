@@ -80,7 +80,8 @@ export default class LibraryModel {
     return data as Library;
   }
 
-  initializeFromJSON(json: string) {
+  // Rejects if the library cannot be used
+  async initializeFromJSON(json: string) {
     let data = JSON.parse(json, (key, value) => {
       if (key == 'created' || key == 'modified' || key == 'accessed' || key == 'contentModified' || key == 'contentAccessed') {
         return new Timestamp(value);
@@ -94,7 +95,11 @@ export default class LibraryModel {
     // Migrate older format
     data = this.migrateLibrary(data);
 
-    this.initialize(data);
+    if (!Array.isArray(data.files) || !Array.isArray(data.tags) || !Array.isArray(data.instances)) {
+      throw new Error('Library is incomplete');
+    }
+
+    await this.initialize(data);
   }
 
   toJSON() {
