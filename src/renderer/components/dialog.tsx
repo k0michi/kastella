@@ -17,7 +17,9 @@ export default function Dialog(props: DialogProps) {
   }, [props.open]);
 
   const dialogProps = { ...props, open: undefined };
-  return <dialog {...dialogProps} onKeyDown={e => {
+  // closedby="none" keeps the browser from closing the dialog on Escape behind React's back.
+  // preventDefault() is not enough, since children such as Excalidraw's menus may stop the event.
+  return <dialog {...dialogProps} closedby="none" onKeyDown={e => {
     if (e.key == 'Escape') {
       e.preventDefault();
 
