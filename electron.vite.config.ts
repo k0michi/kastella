@@ -8,6 +8,13 @@ const channel = process.env.KASTELLA_CHANNEL === 'stable' ? 'stable' : 'dev';
 export default defineConfig({
   main: {
     define: { __CHANNEL__: JSON.stringify(channel) },
+    plugins: [{
+      // Lets forge.config.js check which channel was built
+      name: 'emit-channel',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'channel.txt', source: channel });
+      }
+    }],
     build: {
       outDir: 'dist/main',
       lib: { entry: 'src/main/main.ts' }
